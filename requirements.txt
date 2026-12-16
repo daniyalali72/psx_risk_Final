@@ -1,0 +1,11 @@
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+plotly
+fastapi
+uvicorn
+pytest
+httpx
+psxdata

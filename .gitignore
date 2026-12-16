@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+*.db
+*.sqlite
+*.sqlite3
+data/
+models/
+*.joblib
+*.pkl
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
