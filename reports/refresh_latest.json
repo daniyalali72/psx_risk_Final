@@ -1,0 +1,120 @@
+{
+  "run_at": "2026-12-16T21:48:36",
+  "include_today": false,
+  "tickers": {
+    "OGDC": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 0
+    },
+    "PPL": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 1
+    },
+    "POL": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 0
+    },
+    "HBL": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 1
+    },
+    "MEBL": {
+      "status": "ok",
+      "rows": 2460,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 3
+    },
+    "UBL": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 2
+    },
+    "MCB": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 4
+    },
+    "LUCK": {
+      "status": "ok",
+      "rows": 2473,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 0
+    },
+    "MLCF": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 1
+    },
+    "DGKC": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 1
+    },
+    "FFC": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 3
+    },
+    "EFERT": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 2
+    },
+    "SYS": {
+      "status": "ok",
+      "rows": 2465,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 4
+    },
+    "TRG": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 1
+    },
+    "HUBC": {
+      "status": "ok",
+      "rows": 2478,
+      "first": "2016-12-16",
+      "last": "2026-12-15",
+      "anomaly_flags": 4
+    }
+  },
+  "failed_kept_previous_file": [],
+  "dataset": {
+    "total_rows_clean": 37134,
+    "valid_rows": 35283,
+    "date_min": "2016-12-16",
+    "date_max": "2026-12-15",
+    "valid_date_max": "2026-12-08",
+    "total_jumps": 14
+  }
+}
