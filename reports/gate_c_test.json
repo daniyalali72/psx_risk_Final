@@ -1,0 +1,321 @@
+{
+  "test_rows": 5203,
+  "test_first_date": "2025-07-02",
+  "test_last_date": "2026-12-02",
+  "models": {
+    "majority_baseline": {
+      "n": 5203,
+      "macro_f1": 0.2106831427194251,
+      "balanced_accuracy": 0.3333333333333333,
+      "high_precision": 0.0,
+      "high_recall": 0.0,
+      "high_f1": 0.0,
+      "confusion_matrix": [
+        [
+          2404,
+          0,
+          0
+        ],
+        [
+          1743,
+          0,
+          0
+        ],
+        [
+          1056,
+          0,
+          0
+        ]
+      ],
+      "class_prevalence": {
+        "Low": 0.4620411301172401,
+        "Medium": 0.33499903901595235,
+        "High": 0.2029598308668076
+      },
+      "pr_auc_ovr": null
+    },
+    "volatility_baseline": {
+      "n": 5203,
+      "macro_f1": 0.43580034291102737,
+      "balanced_accuracy": 0.43223120637645623,
+      "high_precision": 0.3866995073891626,
+      "high_recall": 0.29734848484848486,
+      "high_f1": 0.3361884368308351,
+      "confusion_matrix": [
+        [
+          1408,
+          736,
+          260
+        ],
+        [
+          784,
+          721,
+          238
+        ],
+        [
+          288,
+          454,
+          314
+        ]
+      ],
+      "class_prevalence": {
+        "Low": 0.4620411301172401,
+        "Medium": 0.33499903901595235,
+        "High": 0.2029598308668076
+      },
+      "pr_auc_ovr": null
+    },
+    "logistic_regression": {
+      "n": 5203,
+      "macro_f1": 0.4268774833611668,
+      "balanced_accuracy": 0.44891266975256006,
+      "high_precision": 0.3532934131736527,
+      "high_recall": 0.5028409090909091,
+      "high_f1": 0.41500586166471276,
+      "confusion_matrix": [
+        [
+          1506,
+          383,
+          515
+        ],
+        [
+          907,
+          379,
+          457
+        ],
+        [
+          374,
+          151,
+          531
+        ]
+      ],
+      "class_prevalence": {
+        "Low": 0.4620411301172401,
+        "Medium": 0.33499903901595235,
+        "High": 0.2029598308668076
+      },
+      "pr_auc_ovr": {
+        "Low": 0.5787123542818868,
+        "Medium": 0.3666139426157837,
+        "High": 0.35370977304482776
+      }
+    },
+    "random_forest": {
+      "n": 5203,
+      "macro_f1": 0.438873608179462,
+      "balanced_accuracy": 0.4441692794544718,
+      "high_precision": 0.3804159445407279,
+      "high_recall": 0.41571969696969696,
+      "high_f1": 0.39728506787330314,
+      "confusion_matrix": [
+        [
+          1484,
+          556,
+          364
+        ],
+        [
+          870,
+          522,
+          351
+        ],
+        [
+          317,
+          300,
+          439
+        ]
+      ],
+      "class_prevalence": {
+        "Low": 0.4620411301172401,
+        "Medium": 0.33499903901595235,
+        "High": 0.2029598308668076
+      },
+      "pr_auc_ovr": {
+        "Low": 0.5987174692674357,
+        "Medium": 0.3578399752867105,
+        "High": 0.3718546300766571
+      }
+    }
+  },
+  "per_ticker": {
+    "DGKC": {
+      "n": 357,
+      "high_prevalence": 0.2857142857142857,
+      "logistic_regression": {
+        "macro_f1": 0.33858491059737883,
+        "high_recall": 0.6078431372549019
+      },
+      "random_forest": {
+        "macro_f1": 0.36107459538957615,
+        "high_recall": 0.5
+      }
+    },
+    "EFERT": {
+      "n": 357,
+      "high_prevalence": 0.1400560224089636,
+      "logistic_regression": {
+        "macro_f1": 0.29906103830528324,
+        "high_recall": 0.1
+      },
+      "random_forest": {
+        "macro_f1": 0.36376023332545077,
+        "high_recall": 0.06
+      }
+    },
+    "FFC": {
+      "n": 357,
+      "high_prevalence": 0.09803921568627451,
+      "logistic_regression": {
+        "macro_f1": 0.4360201450637365,
+        "high_recall": 0.5428571428571428
+      },
+      "random_forest": {
+        "macro_f1": 0.4656121759908576,
+        "high_recall": 0.4
+      }
+    },
+    "HBL": {
+      "n": 357,
+      "high_prevalence": 0.21568627450980393,
+      "logistic_regression": {
+        "macro_f1": 0.45352343493936415,
+        "high_recall": 0.5714285714285714
+      },
+      "random_forest": {
+        "macro_f1": 0.40768193032533,
+        "high_recall": 0.3246753246753247
+      }
+    },
+    "HUBC": {
+      "n": 357,
+      "high_prevalence": 0.1568627450980392,
+      "logistic_regression": {
+        "macro_f1": 0.42893948157106054,
+        "high_recall": 0.35714285714285715
+      },
+      "random_forest": {
+        "macro_f1": 0.41980659647700325,
+        "high_recall": 0.39285714285714285
+      }
+    },
+    "LUCK": {
+      "n": 340,
+      "high_prevalence": 0.20294117647058824,
+      "logistic_regression": {
+        "macro_f1": 0.4366413751532521,
+        "high_recall": 0.463768115942029
+      },
+      "random_forest": {
+        "macro_f1": 0.394202441077441,
+        "high_recall": 0.3333333333333333
+      }
+    },
+    "MCB": {
+      "n": 357,
+      "high_prevalence": 0.12605042016806722,
+      "logistic_regression": {
+        "macro_f1": 0.3998629966371902,
+        "high_recall": 0.2222222222222222
+      },
+      "random_forest": {
+        "macro_f1": 0.43171741898792076,
+        "high_recall": 0.2222222222222222
+      }
+    },
+    "MEBL": {
+      "n": 357,
+      "high_prevalence": 0.1792717086834734,
+      "logistic_regression": {
+        "macro_f1": 0.419004751187797,
+        "high_recall": 0.328125
+      },
+      "random_forest": {
+        "macro_f1": 0.43307104138478625,
+        "high_recall": 0.390625
+      }
+    },
+    "MLCF": {
+      "n": 357,
+      "high_prevalence": 0.33053221288515405,
+      "logistic_regression": {
+        "macro_f1": 0.333284653091335,
+        "high_recall": 0.6694915254237288
+      },
+      "random_forest": {
+        "macro_f1": 0.37408379827152394,
+        "high_recall": 0.5169491525423728
+      }
+    },
+    "OGDC": {
+      "n": 357,
+      "high_prevalence": 0.16246498599439776,
+      "logistic_regression": {
+        "macro_f1": 0.3933859115076348,
+        "high_recall": 0.3103448275862069
+      },
+      "random_forest": {
+        "macro_f1": 0.4420172262633153,
+        "high_recall": 0.3275862068965517
+      }
+    },
+    "POL": {
+      "n": 315,
+      "high_prevalence": 0.05714285714285714,
+      "logistic_regression": {
+        "macro_f1": 0.42225858966375557,
+        "high_recall": 0.2777777777777778
+      },
+      "random_forest": {
+        "macro_f1": 0.40131520483426647,
+        "high_recall": 0.2222222222222222
+      }
+    },
+    "PPL": {
+      "n": 357,
+      "high_prevalence": 0.25210084033613445,
+      "logistic_regression": {
+        "macro_f1": 0.406155685284358,
+        "high_recall": 0.4777777777777778
+      },
+      "random_forest": {
+        "macro_f1": 0.4564435590807651,
+        "high_recall": 0.4222222222222222
+      }
+    },
+    "SYS": {
+      "n": 317,
+      "high_prevalence": 0.23974763406940064,
+      "logistic_regression": {
+        "macro_f1": 0.4121982917409623,
+        "high_recall": 0.40789473684210525
+      },
+      "random_forest": {
+        "macro_f1": 0.41801470141546687,
+        "high_recall": 0.4473684210526316
+      }
+    },
+    "TRG": {
+      "n": 357,
+      "high_prevalence": 0.3165266106442577,
+      "logistic_regression": {
+        "macro_f1": 0.30110022313275436,
+        "high_recall": 0.8495575221238938
+      },
+      "random_forest": {
+        "macro_f1": 0.3589841210932605,
+        "high_recall": 0.6371681415929203
+      }
+    },
+    "UBL": {
+      "n": 304,
+      "high_prevalence": 0.27960526315789475,
+      "logistic_regression": {
+        "macro_f1": 0.45187416779484435,
+        "high_recall": 0.5411764705882353
+      },
+      "random_forest": {
+        "macro_f1": 0.4756263147829412,
+        "high_recall": 0.4470588235294118
+      }
+    }
+  }
+}

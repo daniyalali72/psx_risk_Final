@@ -1,0 +1,69 @@
+{
+  "n_replicates": 2000,
+  "seed": 42,
+  "n_unique_dates": 357,
+  "models": {
+    "pred_random_forest": {
+      "point_macro_f1": 0.438873608179462,
+      "ci95_low": 0.42054336666857667,
+      "ci95_high": 0.4573365860747721
+    },
+    "pred_logistic_regression": {
+      "point_macro_f1": 0.4268774833611668,
+      "ci95_low": 0.40582917762201154,
+      "ci95_high": 0.4465503009151939
+    },
+    "pred_volatility_rule": {
+      "point_macro_f1": 0.43580034291102737,
+      "ci95_low": 0.4098045838884844,
+      "ci95_high": 0.46152074007557836
+    }
+  },
+  "differences": {
+    "pred_random_forest_minus_pred_logistic_regression": {
+      "point": 0.011996124818295206,
+      "ci95_low": -0.005065598263254411,
+      "ci95_high": 0.03154201655105796,
+      "includes_zero": true
+    },
+    "pred_random_forest_minus_pred_volatility_rule": {
+      "point": 0.003073265268434655,
+      "ci95_low": -0.022231082031417316,
+      "ci95_high": 0.027438088377856596,
+      "includes_zero": true
+    },
+    "pred_logistic_regression_minus_pred_volatility_rule": {
+      "point": -0.008922859549860551,
+      "ci95_low": -0.03814970980093593,
+      "ci95_high": 0.018248297609412458,
+      "includes_zero": true
+    }
+  },
+  "verification": {
+    "random_forest": {
+      "macro_f1": 0.438873608179462,
+      "high_precision": 0.3804159445407279,
+      "high_recall": 0.41571969696969696,
+      "matches_original": true
+    },
+    "logistic_regression": {
+      "macro_f1": 0.4268774833611668,
+      "high_precision": 0.3532934131736527,
+      "high_recall": 0.5028409090909091,
+      "matches_original": true
+    },
+    "volatility_baseline": {
+      "macro_f1": 0.43580034291102737,
+      "high_precision": 0.3866995073891626,
+      "high_recall": 0.29734848484848486,
+      "matches_original": true
+    },
+    "majority_baseline": {
+      "macro_f1": 0.2106831427194251,
+      "high_precision": 0.0,
+      "high_recall": 0.0,
+      "matches_original": true
+    }
+  },
+  "disclosure": "Authorised exception 2026-12-11: per-row predictions regenerated from frozen models for interval analysis only; point estimates verified identical to original one-time test evaluation; no tuning or decisions changed."
+}
