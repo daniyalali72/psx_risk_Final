@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSX Risk Watch</title>
+<meta name="description" content="A plain-English look at which Pakistan Stock Exchange stocks could drop in the next few trading days.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317603f'/%3E%3Cpath d='M6 21l6-7 5 4 9-11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var t = localStorage.getItem('theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/plotly.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="PSX Risk Watch home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="20" height="20"><path d="M6 21l6-7 5 4 9-11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="brand-name">PSX Risk Watch</span>
+  </a>
+  <nav class="top-actions">
+    <a class="link" href="#how">How it works</a>
+    <button id="theme" class="icon-btn" type="button" aria-label="Switch between light and dark mode" title="Light / dark">
+      <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17"><path fill="currentColor" d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow a1" id="asof">Loading the latest data…</p>
+      <h1 class="a2" id="headline">Which stocks could drop this week?</h1>
+      <p class="lead a3">A plain-English check on 15 major Pakistan Stock Exchange companies: how likely is each one to fall sharply in the next 5 trading days?</p>
+      <div class="summary a4" id="summary" role="group" aria-label="Summary of risk levels">
+        <button class="sum-tile high" data-filter="High" type="button"><span class="sum-num num" id="n-high">–</span><span class="sum-label">High risk</span></button>
+        <button class="sum-tile medium" data-filter="Medium" type="button"><span class="sum-num num" id="n-medium">–</span><span class="sum-label">Medium risk</span></button>
+        <button class="sum-tile low" data-filter="Low" type="button"><span class="sum-num num" id="n-low">–</span><span class="sum-label">Low risk</span></button>
+      </div>
+      <div class="meter a4" id="meter" aria-hidden="true"><i class="m-high"></i><i class="m-medium"></i><i class="m-low"></i></div>
+      <p id="unrated" class="unrated" hidden></p>
+    </div>
+
+    <aside class="watch a3" aria-labelledby="watch-title">
+      <div class="watch-head"><h2 id="watch-title">Highest risk right now</h2><span class="watch-sub">chance of a drop of 5%+</span></div>
+      <ol class="watch-list" id="watch-list"></ol>
+      <a class="watch-more" href="#grid">See all stocks ↓</a>
+    </aside>
+  </section>
+
+  <section class="toolbar" aria-label="Filters">
+    <div class="chips" id="chips" role="tablist" aria-label="Show stocks by risk level">
+      <button class="chip active" data-filter="All" type="button">All</button>
+      <button class="chip" data-filter="High" type="button">High risk</button>
+      <button class="chip" data-filter="Medium" type="button">Medium</button>
+      <button class="chip" data-filter="Low" type="button">Low risk</button>
+    </div>
+    <div class="tools">
+      <label class="field search">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Search" autocomplete="off" aria-label="Search a company or ticker">
+      </label>
+      <label class="field select">
+        <span class="sr">Sort by</span>
+        <select id="sort" aria-label="Sort stocks">
+          <option value="risk">Highest risk first</option>
+          <option value="calm">Lowest risk first</option>
+          <option value="move">Biggest move today</option>
+          <option value="az">A – Z</option>
+        </select>
+      </label>
+      <label class="field date">
+        <span class="sr">Look at a past day</span>
+        <input id="date" type="date" aria-label="Look at a past day">
+      </label>
+      <button id="latest" class="ghost" type="button" hidden>Back to latest</button>
+    </div>
+  </section>
+
+  <p id="notice" class="notice" role="status" hidden></p>
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <p id="empty" class="empty" hidden>No stocks match that. Try another search or filter.</p>
+
+  <section id="how" class="how reveal">
+    <h2>How it works</h2>
+    <div class="steps">
+      <article class="step reveal">
+        <span class="step-n">1</span>
+        <h3>We look at recent price history</h3>
+        <p>For each stock we check things like how much its price has been swinging, whether it has been falling lately, and how busy trading is.</p>
+      </article>
+      <article class="step reveal">
+        <span class="step-n">2</span>
+        <h3>A model compares it with the past</h3>
+        <p>It learned from about ten years of daily prices. It asks: when a stock looked like this before, how often did it fall sharply soon after?</p>
+      </article>
+      <article class="step reveal">
+        <span class="step-n">3</span>
+        <h3>You get a simple rating</h3>
+        <p><b>Low</b> means a drop of under 2% is expected. <b>Medium</b> means 2–5%. <b>High</b> means 5% or more, measured from today's price at any point in the next 5 trading days.</p>
+      </article>
+    </div>
+    <div class="honest reveal">
+      <h3>How reliable is it?</h3>
+      <p>Honestly: modestly. When we tested it on days it had never seen, it did about as well as a simple rule that just asks “how jumpy has the price been lately?”. Use it as one clue among many, not as a prediction you can count on. Predictions are estimates, and markets can surprise anyone.</p>
+      <p class="fine">This is an educational project, <b>not financial advice</b>. The ratings are our own definition, not official PSX ratings.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p id="model-note">PSX Risk Watch · student project (CS351)</p>
+  <p>Not financial advice. Prices in Pakistani rupees (Rs).</p>
+</footer>
+
+<div id="backdrop" class="backdrop" hidden></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+  <div class="drawer-inner" id="drawer-body"></div>
+</aside>
+</body>
+</html>
